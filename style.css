@@ -1,0 +1,370 @@
+/* ==========================================
+   POLARIS-09: TOP SECRET TERMINAL THEME
+========================================== */
+
+:root {
+    --bg-system: #050505;       /* Глибокий чорний фон */
+    --bg-white: #0a0a0a;        /* Трохи світліший чорний для панелей */
+    
+    /* Неонові межі */
+    --border-light: #00ff41;    /* Класичний термінальний зелений */
+    --border-dark: #00701c;     /* Темно-зелений для акцентів */
+    
+    /* КОЛЬОРИ ТЕКСТУ */
+    --color-black: #00ff41;     /* Замінюємо весь "чорний" текст на зелений для атмосфери */
+    --color-green: #00ff41;     
+    --color-yellow: #ffb000;    /* Радіоактивний жовтий */
+    --color-red: #ff003c;       /* Колір критичної помилки */
+
+    /* Світіння */
+    --glow: 0 0 8px rgba(0, 255, 65, 0.4);
+}
+
+/* Ефект CRT-монітора (сканлайни) */
+body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    z-index: 9999;
+    pointer-events: none; /* Щоб не блокувало кліки */
+}
+
+body {
+    background-color: var(--bg-system);
+    color: var(--border-light);
+    font-family: "Courier New", Courier, monospace; /* Машинний шрифт всюди */
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 95vh;
+    text-shadow: var(--glow); /* Легке світіння тексту */
+    position: relative;
+}
+
+/* Кольорові класи */
+.text-black { color: var(--color-black); }
+.text-green { color: var(--color-green); font-weight: bold; }
+.text-yellow { color: var(--color-yellow); }
+.text-red { color: var(--color-red); font-weight: bold; animation: pulse 1.5s infinite; }
+
+@keyframes pulse {
+    0% { opacity: 1; text-shadow: 0 0 10px var(--color-red); }
+    50% { opacity: 0.5; text-shadow: none; }
+    100% { opacity: 1; text-shadow: 0 0 10px var(--color-red); }
+}
+
+/* --- Головний контейнер --- */
+.os-container {
+    display: flex;
+    width: 95vw;
+    height: 90vh;
+    gap: 15px;
+}
+
+/* --- Загальні стилі панелей --- */
+.sidebar, .center-panel {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-light);
+    box-shadow: inset 0 0 15px rgba(0, 255, 65, 0.1), 0 0 10px rgba(0, 255, 65, 0.2);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar { flex: 1; }
+.center-panel { flex: 2; }
+
+/* Заголовки */
+h2, h3, h4 {
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 0;
+    border-bottom: 1px dashed var(--border-dark);
+    padding-bottom: 10px;
+    color: var(--border-light);
+}
+
+/* --- Лівий Сайдбар --- */
+.system-header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-dark); padding-bottom: 10px;}
+
+.budget-box {
+    text-align: center;
+    border: 1px dotted var(--border-light);
+    background-color: #000;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+.budget-amount { font-size: 1.5rem; font-weight: bold; text-shadow: var(--glow); }
+
+.main-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex-grow: 1;
+}
+
+/* Кнопки стилізовані під термінал */
+.os-btn {
+    background-color: #000;
+    color: var(--border-light);
+    border: 1px solid var(--border-light);
+    padding: 10px;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease-in-out;
+}
+.os-btn:hover {
+    background-color: var(--border-light);
+    color: #000;
+    box-shadow: 0 0 10px var(--border-light);
+}
+.os-btn:active {
+    transform: scale(0.98);
+}
+
+.crew-status { 
+    text-align: center; 
+    border-top: 1px dashed var(--border-dark);
+    padding-top: 10px;
+}
+
+/* --- Центральна панель (Мапа 3х3) --- */
+.map-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    height: 100%;
+    margin-top: 10px;
+    background-color: transparent;
+}
+
+.region-box {
+    background-color: rgba(0, 255, 65, 0.05);
+    border: 1px solid var(--border-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.region-box:hover {
+    border-color: var(--border-light);
+    background-color: rgba(0, 255, 65, 0.15);
+    box-shadow: inset 0 0 10px var(--border-dark);
+}
+.region-box:active {
+    background-color: var(--border-light);
+    color: #000;
+}
+
+/* Alpha виділяється як головний хаб */
+.alpha-central { 
+    border: 2px solid var(--border-light);
+    background-color: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+/* --- Правий Сайдбар (Логи) --- */
+.logs-container {
+    flex-grow: 1;
+    background-color: #000;
+    border: 1px solid var(--border-dark);
+    padding: 10px;
+    overflow-y: scroll;
+}
+
+/* Стилізація скроллбару під кіберпанк */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; border-left: 1px solid var(--border-dark); }
+::-webkit-scrollbar-thumb { background: var(--border-dark); }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+.log-entry { 
+    margin: 4px 0; 
+    font-size: 14px; 
+    border-left: 2px solid var(--border-dark);
+    padding-left: 8px;
+}
+
+/* --- МОДАЛЬНЕ ВІКНО --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-overlay.hidden { display: none; }
+
+.modal-window {
+    background-color: #000;
+    border: 2px solid var(--border-light);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+    width: 600px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+.modal-header {
+    background: var(--border-light);
+    color: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    font-weight: bold;
+}
+.modal-header h3 {
+    margin: 0; border: none; font-size: 16px; color: #000; padding: 0; font-weight: bold;
+}
+.modal-content {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+/* --- ПРОГРЕС БАРИ --- */
+.progress-item {
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+.progress-bar-bg {
+    width: 100%;
+    height: 12px;
+    background-color: transparent;
+    border: 1px solid var(--border-dark);
+    margin-top: 4px;
+    position: relative;
+}
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--border-light);
+    width: 0%;
+    box-shadow: 0 0 10px var(--border-light);
+    transition: width 0.3s linear;
+}
+
+/* --- НОВІ КОЛЬОРИ ТА ЕЛЕМЕНТИ ДЛЯ ЛОГІВ --- */
+.log-time {
+    color: #557755; /* Тьмяно-зелений для часу, щоб не відвертав увагу */
+    font-size: 12px;
+    margin-right: 8px;
+}
+
+.log-divider {
+    border-top: 1px dashed var(--border-dark);
+    margin: 6px 0;
+    opacity: 0.6;
+}
+
+/* Специфічні кольори івентів */
+.text-blue { color: #00d2ff; text-shadow: 0 0 5px rgba(0, 210, 255, 0.5); } /* Для погоди */
+.text-purple { color: #d000ff; text-shadow: 0 0 8px rgba(208, 0, 255, 0.6); font-weight: bold;} /* Для жорстких аномалій */
+.text-gray { color: #888; } /* Для спаму або неважливих повідомлень */
+
+/* --- ВЕЛИКЕ МОДАЛЬНЕ ВІКНО ТА СІТКА СТАТУСІВ --- */
+.modal-window-large {
+    width: 900px;
+    height: 650px;
+    max-width: 95vw;
+    max-height: 95vh;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 10px;
+}
+
+.status-card {
+    border: 1px solid var(--border-dark);
+    background: rgba(0, 255, 65, 0.05);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s;
+}
+
+.status-card:hover {
+    border-color: var(--border-light);
+    box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.1);
+}
+
+/* --- ТАКТИЧНА МАПА (РАДАРНИЙ СТИЛЬ) --- */
+.map-container {
+    position: relative;
+    width: 100%;
+    height: 450px; 
+    background: radial-gradient(circle, rgba(0, 255, 65, 0.05) 0%, transparent 80%);
+    border: 1px solid var(--border-dark);
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+/* Базовий стиль для всіх станцій */
+.region-node {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    transform: translate(-50%, -50%); /* Центруємо по координатах */
+    z-index: 10;
+}
+
+/* Підписи станцій під кружечками */
+.node-label {
+    position: absolute;
+    top: 50px;
+    text-align: center;
+    color: var(--border-light);
+    pointer-events: none;
+    font-family: "Courier New", Courier, monospace;
+}
+
+/* Динамічні кольори статусів */
+.node-online { border: 2px solid var(--color-green); box-shadow: 0 0 10px var(--color-green); background: rgba(0,255,65,0.1); }
+.node-warning { border: 2px solid var(--color-yellow); box-shadow: 0 0 15px var(--color-yellow); background: rgba(255,176,0,0.2); }
+.node-offline { border: 2px solid var(--color-red); box-shadow: 0 0 20px var(--color-red); background: rgba(255,0,60,0.3); animation: pulse 1s infinite; }
+
+/* Головна база */
+.node-main { border: 2px dashed var(--color-green); box-shadow: 0 0 25px var(--color-green); width: 55px; height: 55px; }
+
+/* Мертві реле (Лорні декорації) */
+.dead-relay {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #111;
+    border: 1px solid #333;
+    transform: translate(-50%, -50%);
+}
+.dead-relay::after { 
+    content: "DEAD_RELAY"; 
+    position: absolute; 
+    top: 15px; left: -25px; 
+    font-size: 9px; color: #444; 
+}

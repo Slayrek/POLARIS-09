@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLARIS-09 OS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="os-container">
+        
+        <aside class="sidebar left-panel">
+            <div class="system-header">
+                <h2>POLARIS-09</h2>
+                <span class="text-green"><b>[ SYS: ONLINE ]</b></span>
+            </div>
+            
+            <div class="budget-box">
+                <p><b>TREASURY:</b></p>
+                <div class="budget-amount text-black">$10,000,000</div>
+            </div>
+
+            <nav class="main-menu">
+                <button class="os-btn" onclick="showAllStationsStatus()">STATIONS STATUS</button>
+                <button class="os-btn" onclick="pingAllRegions()">PING REGION</button>
+                <button class="os-btn" onclick="showActiveTasks()">TASKS</button>
+
+                <div style="margin-top: 20px; border-top: 1px dashed var(--border-dark); padding-top: 10px;">
+                    <button class="os-btn" style="color: #00ff41;" onclick="saveGame()">EXPORT STATE (SAVE)</button>
+                    <button class="os-btn" style="color: #00ff41;" onclick="loadGame()">IMPORT STATE (LOAD)</button>
+                </div>
+            </nav>
+            
+            <div class="crew-status">
+                <p>REPAIR CREWS: [ 3 / 3 ]</p>
+                <p id="rover-count">ROVERS: [ 1 / 1 ]</p>
+            </div>
+        </aside>
+
+        <main class="center-panel">
+            <h3>ANTARCTIC NETWORK MAP</h3>
+            
+            <div class="map-container">
+                <div class="dead-relay" style="top: 12%; left: 88%;"></div>
+                <div class="dead-relay" style="top: 82%; left: 15%;"></div>
+                <div class="dead-relay" style="top: 18%; left: 22%;"></div>
+
+                <div class="region-node node-online" id="delta" style="top: 25%; left: 38%;">NW<span class="node-label">DELTA</span></div>
+                <div class="region-node node-online" id="bravo" style="top: 15%; left: 60%;">N<span class="node-label">BRAVO</span></div>
+                <div class="region-node node-online" id="charlie" style="top: 35%; left: 82%;">NE<span class="node-label">CHARLIE</span></div>
+                
+                <div class="region-node node-online" id="kilo" style="top: 55%; left: 25%;">W<span class="node-label">KILO</span></div>
+                <div class="region-node node-main" id="alpha" style="top: 50%; left: 55%;">MAIN<span class="node-label">ALPHA</span></div>
+                <div class="region-node node-online" id="sierra" style="top: 65%; left: 85%;">E<span class="node-label">SIERRA</span></div>
+                
+                <div class="region-node node-online" id="november" style="top: 85%; left: 40%;">SW<span class="node-label">NOVEMBER</span></div>
+                <div class="region-node node-online" id="lima" style="top: 80%; left: 65%;">S<span class="node-label">LIMA</span></div>
+                <div class="region-node node-online" id="oscar" style="top: 90%; left: 88%;">SE<span class="node-label">OSCAR</span></div>
+            </div>
+
+            <div id="progress-monitor" style="margin-top: 15px; border-top: 2px groove var(--border-light); padding-top: 10px;">
+                <h4 style="margin: 0 0 10px 0; font-family: Arial; text-align: center;">ACTIVE PROCESS MONITOR</h4>
+                <div id="progress-container-list">
+                    </div>
+            </div>
+        </main>
+
+        <aside class="sidebar right-panel">
+            <h3 style="color: var(--color-yellow); border-color: var(--color-yellow);">ACTION CONSOLE</h3>
+            <div class="logs-container" id="action-console" style="flex: 1; border: 1px solid var(--color-yellow); margin-bottom: 15px; box-shadow: inset 0 0 15px rgba(255, 176, 0, 0.1);">
+                <p class="text-black" style="text-align: center; margin-top: 20px;">[ SELECT REGION OR AWAIT COMMS ]</p>
+            </div>
+
+            <h3>SYSTEM LOGS</h3>
+            <div class="logs-container" id="terminal-logs" style="flex: 2;">
+                <p class="log-entry text-black">POLARIS-09 BOOT SEQUENCE INITIATED...</p>
+                <p class="log-entry text-green">CONNECTING TO ALPHA RELAY... OK.</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <div id="task-modal" class="modal-overlay hidden">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3>EARTH TASKS DATABASE</h3>
+                <button class="os-btn-small" onclick="closeTaskModal()">[ X ]</button>
+            </div>
+            <div id="modal-task-list" class="modal-content logs-container">
+                </div>
+        </div>
+    </div>
+
+    <div id="status-modal" class="modal-overlay hidden">
+        <div class="modal-window modal-window-large">
+            <div class="modal-header">
+                <h3>GLOBAL STATIONS DASHBOARD</h3>
+                <button class="os-btn-small" onclick="closeStatusModal()">[ X ]</button>
+            </div>
+            <div id="modal-status-list" class="modal-content logs-container">
+                </div>
+        </div>
+    </div>
+    
+    <script src="engine.js"></script>
+    <script src="tasks.js"></script>
+    <script src="events.js"></script>
+    <script src="visual.js"></script>
+    <script src="save_load.js"></script>
+</body>
+</html>
